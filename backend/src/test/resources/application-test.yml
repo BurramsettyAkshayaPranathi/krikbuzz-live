@@ -1,0 +1,48 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:krikbuzztest;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  flyway:
+    enabled: false
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+management:
+  health:
+    redis:
+      enabled: false
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-must-be-at-least-32-characters-long
+    expiration-ms: 3600000
+  cors:
+    allowed-origins: "*"
+  admin:
+    email: admin@krikbuzz.live
+    password: AdminTestPassword!1
+    name: Test Admin
+  gemini:
+    api-key: ""
+    model: gemini-2.0-flash
+    timeout-ms: 2000
+  simulator:
+    enabled: false
+    interval-ms: 5000
+    demo-match-id: demo
+    total-overs: 20
+    loop-delay-ms: 5000
+  redis:
+    enabled: false
+    channel: krikbuzz:test
+  seed:
+    enabled: false
+    sample-fan-password: ""
