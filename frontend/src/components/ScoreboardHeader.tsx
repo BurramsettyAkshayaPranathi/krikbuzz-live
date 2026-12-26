@@ -42,31 +42,31 @@ export const ScoreboardHeader: React.FC<Props> = ({
 
   return (
     <section className="panel-surface overflow-hidden" aria-label="Live scoreboard">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stadium-800 bg-stadium-850/90 px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-volt-300">{match.seriesName}</span>
-          <span aria-hidden="true" className="text-stadium-600">·</span>
-          <span className="inline-flex items-center gap-1 text-slate-400">
-            <MapPin className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-soft/65 px-4 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand-700">{match.seriesName}</span>
+          <span aria-hidden="true" className="text-line">·</span>
+          <span className="inline-flex items-center gap-1">
+            <MapPin className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
             {match.venue}
           </span>
-          <span aria-hidden="true" className="hidden text-stadium-600 sm:inline">·</span>
-          <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">Cycle #{match.matchCycle}</span>
+          <span aria-hidden="true" className="hidden text-line sm:inline">·</span>
+          <span className="hidden font-mono text-[11px] sm:inline">Cycle #{match.matchCycle}</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-stadium-700 bg-stadium-950 px-2.5 py-1 font-mono text-[11px] text-slate-300">
-            <Users className="h-3.5 w-3.5 text-volt-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">
+            <Users className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
             <span className="tabular-nums">{match.activeClients}</span>
           </span>
           {alertsSupported && (
             <button
               type="button"
               onClick={onToggleAlerts}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
                 alertsEnabled
-                  ? 'border-volt-400/50 bg-volt-400/15 text-volt-300'
-                  : 'border-stadium-700 bg-stadium-950 text-slate-300 hover:border-stadium-600'
+                  ? 'border-brand-300 bg-brand-50 text-brand-700'
+                  : 'border-line bg-surface text-muted hover:text-ink'
               }`}
               aria-pressed={alertsEnabled}
               title="Toggle browser push notifications for wickets"
@@ -84,42 +84,40 @@ export const ScoreboardHeader: React.FC<Props> = ({
           <div className="space-y-3">
             {inn1 && (
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="w-12 rounded-lg border border-stadium-700 bg-stadium-800 px-2 py-0.5 text-center font-display text-sm font-extrabold tracking-wider text-white">
+                <span className="w-12 rounded-lg border border-line bg-soft px-2 py-0.5 text-center font-display text-sm font-extrabold tracking-wider text-ink">
                   {inn1.battingShort}
                 </span>
                 <span
                   className={`font-mono tabular-nums ${
                     match.currentInnings === 1
-                      ? 'text-4xl font-extrabold tracking-tight text-white sm:text-5xl'
-                      : 'text-2xl font-bold text-slate-400'
+                      ? 'text-4xl font-extrabold tracking-tight text-ink sm:text-5xl'
+                      : 'text-2xl font-bold text-muted'
                   }`}
                 >
                   {inn1.totalRuns}/{inn1.wickets}
                 </span>
-                <span className="font-mono text-sm tabular-nums text-teal-300">
+                <span className="font-mono text-sm font-semibold tabular-nums text-muted">
                   ({inn1.oversDisplay} ov)
                 </span>
-                {match.currentInnings === 1 && (
-                  <span className="broadcast-pill-demo">Batting</span>
-                )}
+                {match.currentInnings === 1 && <span className="broadcast-pill-demo">Batting</span>}
               </div>
             )}
 
             {inn2 ? (
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="w-12 rounded-lg border border-stadium-700 bg-stadium-800 px-2 py-0.5 text-center font-display text-sm font-extrabold tracking-wider text-white">
+                <span className="w-12 rounded-lg border border-line bg-soft px-2 py-0.5 text-center font-display text-sm font-extrabold tracking-wider text-ink">
                   {inn2.battingShort}
                 </span>
                 <span
                   className={`font-mono tabular-nums ${
                     match.currentInnings === 2
-                      ? 'text-4xl font-extrabold tracking-tight text-white sm:text-5xl'
-                      : 'text-2xl font-bold text-slate-400'
+                      ? 'text-4xl font-extrabold tracking-tight text-ink sm:text-5xl'
+                      : 'text-2xl font-bold text-muted'
                   }`}
                 >
                   {inn2.totalRuns}/{inn2.wickets}
                 </span>
-                <span className="font-mono text-sm tabular-nums text-teal-300">
+                <span className="font-mono text-sm font-semibold tabular-nums text-muted">
                   ({inn2.oversDisplay} ov)
                 </span>
                 {match.currentInnings === 2 && match.status !== 'COMPLETED' && (
@@ -127,19 +125,19 @@ export const ScoreboardHeader: React.FC<Props> = ({
                 )}
               </div>
             ) : (
-              <div className="flex items-baseline gap-3 text-slate-500">
-                <span className="w-12 rounded-lg border border-stadium-800 bg-stadium-950 px-2 py-0.5 text-center font-display text-sm font-bold">
+              <div className="flex items-baseline gap-3 text-muted">
+                <span className="w-12 rounded-lg border border-line bg-canvas px-2 py-0.5 text-center font-display text-sm font-bold">
                   {match.teamBShort}
                 </span>
                 <span className="text-xs uppercase tracking-wider">Yet to bat</span>
               </div>
             )}
 
-            <p className="text-xs font-medium text-slate-300" aria-live="polite">
+            <p className="text-xs font-medium text-muted" aria-live="polite">
               {match.resultSummary ? (
-                <span className="font-semibold text-volt-300">{match.resultSummary} · Next live cycle starting shortly</span>
+                <span className="font-semibold text-brand-700">{match.resultSummary} · Next live cycle starting shortly</span>
               ) : runsNeeded !== null && ballsLeft !== null ? (
-                <span className="font-semibold text-volt-300">
+                <span className="font-semibold text-brand-700">
                   {activeInn?.battingTeam} need {runsNeeded} runs off {ballsLeft} balls (Target {match.targetRuns})
                 </span>
               ) : (
@@ -149,57 +147,52 @@ export const ScoreboardHeader: React.FC<Props> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:min-w-[390px]">
-            <div className="rounded-xl border border-stadium-800 bg-stadium-950/80 px-3.5 py-3">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500">Run Rate</div>
-              <div className="mt-1 font-mono text-xl font-bold tabular-nums text-volt-400">
+            <div className="rounded-xl border border-brand-200 bg-brand-50 px-3.5 py-3">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-brand-700">Run Rate</div>
+              <div className="mt-1 font-mono text-xl font-extrabold tabular-nums text-brand-700">
                 {activeInn ? activeInn.runRate.toFixed(2) : '0.00'}
               </div>
             </div>
-            <div className="rounded-xl border border-stadium-800 bg-stadium-950/80 px-3.5 py-3">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500">Overs</div>
-              <div className="mt-1 font-mono text-xl font-bold tabular-nums text-white">
+            <div className="rounded-xl border border-line bg-soft/60 px-3.5 py-3">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted">Overs</div>
+              <div className="mt-1 font-mono text-xl font-extrabold tabular-nums text-ink">
                 {activeInn ? activeInn.oversDisplay : '0.0'}
-                <span className="text-xs font-normal text-slate-500">/{match.totalOvers}</span>
+                <span className="text-xs font-medium text-muted">/{match.totalOvers}</span>
               </div>
             </div>
-            <div className="rounded-xl border border-stadium-800 bg-stadium-950/80 px-3.5 py-3">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500">Extras</div>
-              <div className="mt-1 font-mono text-xl font-bold tabular-nums text-teal-300">
+            <div className="rounded-xl border border-line bg-soft/60 px-3.5 py-3">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted">Extras</div>
+              <div className="mt-1 font-mono text-xl font-extrabold tabular-nums text-ink">
                 {activeInn ? activeInn.extrasTotal : 0}
               </div>
             </div>
-            <div className="rounded-xl border border-stadium-800 bg-stadium-950/80 px-3.5 py-3">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-slate-500">Sequence</div>
-              <div className="mt-1 font-mono text-xl font-bold tabular-nums text-slate-200">#{lastSeq}</div>
+            <div className="rounded-xl border border-line bg-soft/60 px-3.5 py-3">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted">Sequence</div>
+              <div className="mt-1 font-mono text-xl font-extrabold tabular-nums text-ink">#{lastSeq}</div>
             </div>
           </div>
         </div>
 
         {activeInn && (
-          <div className="mt-5 flex flex-col gap-3 border-t border-stadium-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-300">
+          <div className="mt-5 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted">
               <span>
-                <span className="text-slate-500">Striker:</span>{' '}
-                <strong className="text-white">{activeInn.strikerName}*</strong>
+                Striker: <strong className="text-ink">{activeInn.strikerName}*</strong>
               </span>
               <span>
-                <span className="text-slate-500">Non-striker:</span>{' '}
-                <span className="text-slate-200">{activeInn.nonStrikerName}</span>
+                Non-striker: <span className="font-medium text-ink">{activeInn.nonStrikerName}</span>
               </span>
               <span>
-                <span className="text-slate-500">Bowler:</span>{' '}
-                <span className="font-semibold text-teal-300">{activeInn.bowlerName}</span>
+                Bowler: <span className="font-semibold text-brand-700">{activeInn.bowlerName}</span>
               </span>
             </div>
 
             <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar" aria-label="Recent deliveries">
-              <span className="mr-1 shrink-0 font-mono text-[10px] uppercase tracking-widest text-slate-500">Last 12</span>
+              <span className="mr-1 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-widest text-muted">Last 12</span>
               {last12.length === 0 ? (
-                <span className="text-xs text-slate-500">Awaiting first ball…</span>
+                <span className="text-xs text-muted">Awaiting first ball…</span>
               ) : (
-                last12.map((b) => (
-                  <BallChip key={b.seq} label={b.eventLabel} wicket={b.wicket} size="sm" />
-                ))
+                last12.map((b) => <BallChip key={b.seq} label={b.eventLabel} wicket={b.wicket} size="sm" />)
               )}
             </div>
           </div>

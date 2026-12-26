@@ -8,11 +8,11 @@ interface Props {
 }
 
 const PALETTE = [
-  'bg-teal-500/15 text-teal-200 border-teal-400/35',
-  'bg-volt-400/15 text-volt-300 border-volt-400/35',
-  'bg-sky-500/15 text-sky-200 border-sky-400/35',
-  'bg-amber-500/15 text-amber-200 border-amber-400/35',
-  'bg-rose-500/15 text-rose-200 border-rose-400/35',
+  'bg-brand-50 text-brand-700 border-brand-200',
+  'bg-sky-50 text-sky-700 border-sky-200',
+  'bg-emerald-50 text-emerald-700 border-emerald-200',
+  'bg-amber-50 text-amber-800 border-amber-200',
+  'bg-rose-50 text-rose-700 border-rose-200',
 ];
 
 function colorFor(code: string): string {
@@ -32,7 +32,7 @@ export const TeamCrest: React.FC<Props> = ({ name, shortName, logoUrl, size = 'm
         src={logoUrl}
         alt={`${name} logo`}
         onError={() => setImgFailed(true)}
-        className={`${dims} shrink-0 rounded-xl border border-stadium-700 bg-white object-contain p-1`}
+        className={`${dims} shrink-0 rounded-xl border border-line bg-surface object-contain p-1`}
         loading="lazy"
       />
     );

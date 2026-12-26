@@ -49,41 +49,41 @@ export const ChatPanel: React.FC<Props> = ({ matchId, messages, onSent }) => {
 
   return (
     <div className="panel-surface flex flex-col overflow-hidden">
-      <div className="flex items-center justify-between border-b border-stadium-800 bg-stadium-850/70 px-4 py-3">
-        <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-white">
-          <MessageSquare className="h-4 w-4 text-teal-300" aria-hidden="true" />
+      <div className="flex items-center justify-between border-b border-line bg-soft/60 px-4 py-3">
+        <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-ink">
+          <MessageSquare className="h-4 w-4 text-brand-600" aria-hidden="true" />
           Fan Arena Chat
         </h2>
-        <span className="font-mono text-[10px] text-slate-400">AI Mod · 5/10s</span>
+        <span className="font-mono text-[10px] font-medium text-muted">AI Mod · 5/10s</span>
       </div>
 
-      <div className="h-72 space-y-2.5 overflow-y-auto p-4" role="log" aria-live="polite" aria-label="Fan chat messages">
+      <div className="h-72 space-y-2.5 overflow-y-auto bg-canvas/60 p-4" role="log" aria-live="polite" aria-label="Fan chat messages">
         {messages.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-center text-xs text-slate-500">
+          <div className="flex h-full items-center justify-center text-center text-xs text-muted">
             No messages yet. Kick off the match conversation!
           </div>
         ) : (
           messages.map((m) => (
-            <div key={m.id} className="rounded-xl border border-stadium-800 bg-stadium-950/80 px-3 py-2">
+            <div key={m.id} className="rounded-xl border border-line bg-surface px-3 py-2 shadow-sm">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-xs font-semibold text-teal-300">{m.username}</span>
-                <span className="font-mono text-[10px] text-slate-500">{formatTime(m.createdAt)}</span>
+                <span className="text-xs font-bold text-brand-700">{m.username}</span>
+                <span className="font-mono text-[10px] text-muted">{formatTime(m.createdAt)}</span>
               </div>
-              <p className="mt-0.5 break-words text-xs leading-relaxed text-slate-200">{m.text}</p>
+              <p className="mt-0.5 break-words text-xs leading-relaxed text-ink">{m.text}</p>
             </div>
           ))
         )}
         <div ref={bottomRef} />
       </div>
 
-      <div className="border-t border-stadium-800 bg-stadium-950/60 p-3">
+      <div className="border-t border-line bg-surface p-3">
         {feedback && (
           <div
             role="alert"
             className={`mb-2 flex items-start gap-2 rounded-xl border px-3 py-2 text-xs ${
               feedback.kind === 'blocked'
-                ? 'border-signal-wicket/50 bg-signal-wicket/10 text-rose-200'
-                : 'border-signal-warn/50 bg-signal-warn/10 text-amber-200'
+                ? 'border-red-200 bg-red-50 text-red-700'
+                : 'border-amber-200 bg-amber-50 text-amber-800'
             }`}
           >
             <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -108,9 +108,9 @@ export const ChatPanel: React.FC<Props> = ({ matchId, messages, onSent }) => {
             </button>
           </form>
         ) : (
-          <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
+          <div className="flex items-center justify-between gap-2 text-xs text-muted">
             <span>Sign in to join the moderated chat.</span>
-            <Link to="/login" className="font-semibold text-volt-400 hover:text-volt-300">Log in →</Link>
+            <Link to="/login" className="font-semibold text-brand-600 hover:underline">Log in →</Link>
           </div>
         )}
       </div>

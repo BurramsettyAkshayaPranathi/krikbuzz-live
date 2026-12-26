@@ -79,12 +79,12 @@ export const AskMatchPanel: React.FC<{ matchId: string }> = ({ matchId }) => {
 
   return (
     <div className="panel-surface overflow-hidden">
-      <div className="flex items-center justify-between border-b border-stadium-800 bg-stadium-850/70 px-5 py-3">
-        <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-white">
-          <Sparkles className="h-4 w-4 text-volt-400" aria-hidden="true" />
+      <div className="flex items-center justify-between border-b border-line bg-soft/60 px-5 py-3">
+        <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-ink">
+          <Sparkles className="h-4 w-4 text-brand-600" aria-hidden="true" />
           Ask the Match AI
         </h2>
-        <span className="inline-flex items-center gap-1 rounded-md bg-teal-500/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-teal-300">
+        <span className="inline-flex items-center gap-1 rounded-md bg-brand-50 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-brand-700 ring-1 ring-inset ring-brand-200">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
           Verified Facts Only
         </span>
@@ -98,7 +98,7 @@ export const AskMatchPanel: React.FC<{ matchId: string }> = ({ matchId }) => {
               type="button"
               onClick={() => submitQuestion(s)}
               disabled={loading}
-              className="rounded-lg border border-stadium-700 bg-stadium-950 px-2.5 py-1 text-[11px] font-medium text-slate-300 transition hover:border-volt-400/50 hover:text-volt-300"
+              className="rounded-lg border border-line bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
             >
               {s}
             </button>
@@ -124,7 +124,7 @@ export const AskMatchPanel: React.FC<{ matchId: string }> = ({ matchId }) => {
           <button
             type="button"
             onClick={handleVoice}
-            className={`btn-secondary px-3 py-2 ${listening ? 'border-signal-wicket text-rose-300' : ''}`}
+            className={`btn-secondary px-3 py-2 ${listening ? 'border-red-400 bg-red-50 text-red-700' : ''}`}
             aria-label="Ask using voice"
             title="Voice input"
           >
@@ -136,28 +136,28 @@ export const AskMatchPanel: React.FC<{ matchId: string }> = ({ matchId }) => {
         </form>
 
         {error && (
-          <div role="alert" className="rounded-xl border border-signal-wicket/40 bg-signal-wicket/10 px-3 py-2 text-xs text-rose-200">
+          <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
             {error}
           </div>
         )}
 
         <div className="max-h-72 space-y-2.5 overflow-y-auto">
           {history.map((item, idx) => (
-            <div key={idx} className="rounded-xl border border-stadium-800 bg-stadium-950/85 p-3.5 text-xs">
-              <div className="font-semibold text-white">Q: {item.question}</div>
+            <div key={idx} className="rounded-xl border border-line bg-canvas p-3.5 text-xs">
+              <div className="font-semibold text-ink">Q: {item.question}</div>
               <div
                 className={`mt-2 flex items-start gap-2 ${
-                  item.response.refused ? 'text-amber-200' : 'text-teal-100'
+                  item.response.refused ? 'text-amber-800' : 'text-ink'
                 }`}
               >
                 {item.response.refused ? (
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
                 ) : (
-                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-volt-400" />
+                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" />
                 )}
                 <div className="space-y-1">
                   <p className="leading-relaxed">{item.response.answer}</p>
-                  <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-500">
+                  <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-muted">
                     <span>source: {item.response.source}</span>
                     {item.response.factsUsed.length > 0 && (
                       <span>· facts: {item.response.factsUsed.join(', ')}</span>

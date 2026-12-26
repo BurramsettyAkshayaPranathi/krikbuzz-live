@@ -6,9 +6,9 @@ export const LiveMatchStrip: React.FC<{ matches: FeedMatchDto[]; activeId?: stri
   if (matches.length === 0) return null;
 
   return (
-    <div className="border-b border-stadium-800/80 bg-stadium-900/85">
+    <div className="border-b border-line bg-soft/75">
       <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2.5 no-scrollbar sm:px-6">
-        <span className="mr-1 shrink-0 rounded-md bg-signal-live/15 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-rose-300">
+        <span className="mr-1 shrink-0 rounded-md bg-red-600 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
           On Air
         </span>
         {matches.slice(0, 10).map((m) => {
@@ -23,23 +23,25 @@ export const LiveMatchStrip: React.FC<{ matches: FeedMatchDto[]; activeId?: stri
               to={`/match/${encodeURIComponent(m.id)}`}
               className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs transition ${
                 isCurrent
-                  ? 'border-volt-400 bg-volt-400/15 text-white'
-                  : 'border-stadium-700/80 bg-stadium-950/80 text-slate-300 hover:border-teal-400/50 hover:text-white'
+                  ? 'border-brand-600 bg-brand-600 text-white shadow-brand'
+                  : 'border-line bg-surface text-ink hover:border-brand-300'
               }`}
             >
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  m.statusCategory === 'LIVE' ? 'bg-signal-live animate-live-dot' : 'bg-slate-500'
+                  m.statusCategory === 'LIVE'
+                    ? isCurrent ? 'bg-white animate-live-dot' : 'bg-red-600 animate-live-dot'
+                    : 'bg-muted'
                 }`}
               />
               <span className="font-display text-sm font-bold tracking-wide">{t1} v {t2}</span>
               {s && (
-                <span className="font-mono text-[11px] font-semibold tabular-nums text-volt-300">
+                <span className={`font-mono text-[11px] font-bold tabular-nums ${isCurrent ? 'text-brand-100' : 'text-brand-600'}`}>
                   {s.runs}/{s.wickets}
                 </span>
               )}
               {isDemo && (
-                <span className="rounded bg-volt-400/20 px-1 py-0.5 font-mono text-[8px] font-bold text-volt-300">
+                <span className={`rounded px-1 py-0.5 font-mono text-[8px] font-bold ${isCurrent ? 'bg-white/20 text-white' : 'bg-brand-50 text-brand-700'}`}>
                   DEMO
                 </span>
               )}

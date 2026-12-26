@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, MapPin, RefreshCw, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Info, MapPin, RefreshCw, ShieldCheck } from 'lucide-react';
 import { chatApi, extractErrorMessage, feedApi, matchApi, predictionApi } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useMatchSocket } from '../hooks/useMatchSocket';
@@ -156,10 +156,10 @@ const DemoMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
   if (loading && !detail) {
     return (
       <div className="mx-auto max-w-7xl space-y-4 px-4 py-8 sm:px-6">
-        <div className="panel-surface h-52 animate-pulse" />
+        <div className="panel-surface h-52 animate-pulse bg-soft/60" />
         <div className="grid gap-4 lg:grid-cols-12">
-          <div className="panel-surface h-96 animate-pulse lg:col-span-8" />
-          <div className="panel-surface h-96 animate-pulse lg:col-span-4" />
+          <div className="panel-surface h-96 animate-pulse bg-soft/60 lg:col-span-8" />
+          <div className="panel-surface h-96 animate-pulse bg-soft/60 lg:col-span-4" />
         </div>
       </div>
     );
@@ -169,9 +169,9 @@ const DemoMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <div className="panel-surface space-y-4 p-8">
-          <AlertCircle className="mx-auto h-10 w-10 text-signal-wicket" />
-          <h1 className="text-lg font-bold text-white">Failed to load match</h1>
-          <p className="text-sm text-slate-400">{error}</p>
+          <AlertCircle className="mx-auto h-10 w-10 text-red-600" />
+          <h1 className="text-lg font-bold text-ink">Failed to load match</h1>
+          <p className="text-sm text-muted">{error}</p>
           <button type="button" onClick={() => void loadAll()} className="btn-primary">
             <RefreshCw className="h-4 w-4" /> Retry
           </button>
@@ -190,14 +190,14 @@ const DemoMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
   return (
     <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-white">
+        <Link to="/" className="inline-flex items-center gap-1.5 font-medium text-muted transition hover:text-ink">
           <ArrowLeft className="h-3.5 w-3.5" /> All Matches
         </Link>
         <span className="broadcast-pill-demo">Demo Arena · Live WS Sequence Replay</span>
       </div>
 
       {replayedCount > 0 && (
-        <div className="rounded-xl border border-volt-400/40 bg-volt-400/10 px-4 py-2.5 text-xs text-volt-200" role="status">
+        <div className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 text-xs text-brand-800" role="status">
           Reconnection replay recovered <strong>{replayedCount}</strong> missed ball(s) in exact ascending sequence.
         </div>
       )}
@@ -217,7 +217,7 @@ const DemoMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
 
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7 xl:col-span-8">
-          <div className="flex gap-1.5 border-b border-stadium-800 pb-2.5" role="tablist" aria-label="Match view tabs">
+          <div className="flex gap-1.5 border-b border-line pb-2.5" role="tablist" aria-label="Match view tabs">
             {(
               [
                 ['feed', 'Commentary'],
@@ -233,8 +233,8 @@ const DemoMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
                 onClick={() => setLeftTab(key)}
                 className={`rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider transition ${
                   leftTab === key
-                    ? 'bg-volt-400 text-stadium-950 shadow-volt'
-                    : 'text-slate-300 hover:bg-stadium-850 hover:text-white'
+                    ? 'bg-brand-600 text-white shadow-brand'
+                    : 'text-muted hover:bg-soft hover:text-ink'
                 }`}
               >
                 {label}
@@ -310,8 +310,8 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
   if (loading && !data) {
     return (
       <div className="mx-auto max-w-6xl space-y-4 px-4 py-8 sm:px-6">
-        <div className="panel-surface h-52 animate-pulse" />
-        <div className="panel-surface h-96 animate-pulse" />
+        <div className="panel-surface h-52 animate-pulse bg-soft/60" />
+        <div className="panel-surface h-96 animate-pulse bg-soft/60" />
       </div>
     );
   }
@@ -320,9 +320,9 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <div className="panel-surface space-y-4 p-8">
-          <AlertCircle className="mx-auto h-10 w-10 text-amber-300" />
-          <h1 className="text-lg font-bold text-white">Real Match Unavailable</h1>
-          <p className="text-sm text-slate-400">{error || 'Match not found on SportScore.'}</p>
+          <AlertCircle className="mx-auto h-10 w-10 text-amber-600" />
+          <h1 className="text-lg font-bold text-ink">Real Match Unavailable</h1>
+          <p className="text-sm text-muted">{error || 'Match not found on SportScore.'}</p>
           <div className="flex justify-center gap-2">
             <Link to="/" className="btn-secondary text-xs">All Matches</Link>
             <button type="button" onClick={() => void load(false)} className="btn-primary text-xs">
@@ -340,7 +340,7 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
   return (
     <div className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-white">
+        <Link to="/" className="inline-flex items-center gap-1.5 font-medium text-muted transition hover:text-ink">
           <ArrowLeft className="h-3.5 w-3.5" /> All Matches
         </Link>
         <div className="flex items-center gap-2">
@@ -351,26 +351,25 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
         </div>
       </div>
 
-      {/* Real match header */}
       <section className="panel-surface overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stadium-800 bg-stadium-850 px-5 py-3 text-xs">
-          <div className="flex flex-wrap items-center gap-2 text-slate-300">
-            <span className={m.statusCategory === 'LIVE' ? 'broadcast-pill-live' : 'rounded-md bg-stadium-800 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-slate-300'}>
-              {m.statusCategory === 'LIVE' && <span className="h-1.5 w-1.5 rounded-full bg-signal-live animate-live-dot" />}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-soft/70 px-5 py-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-muted">
+            <span className={m.statusCategory === 'LIVE' ? 'broadcast-pill-live' : 'rounded-md bg-surface px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-muted ring-1 ring-inset ring-line'}>
+              {m.statusCategory === 'LIVE' && <span className="h-1.5 w-1.5 rounded-full bg-red-600 animate-live-dot" />}
               {m.statusCategory}
             </span>
-            <span className="font-semibold text-white">{m.competition}</span>
-            <span className="inline-flex items-center gap-1 text-slate-400">
-              <MapPin className="h-3.5 w-3.5 text-teal-400" /> {m.venue}
+            <span className="font-semibold text-ink">{m.competition}</span>
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3.5 w-3.5 text-brand-600" /> {m.venue}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-teal-300">
+          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-brand-700">
             <ShieldCheck className="h-3.5 w-3.5" /> No Simulated Data
           </span>
         </div>
 
         <div className="space-y-4 p-6">
-          <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+          <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-ink sm:text-5xl">
             {m.title}
           </h1>
 
@@ -382,32 +381,49 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
                 m.scores.find((s) => s.inning.toLowerCase().startsWith(team.name.toLowerCase())) ??
                 (m.scores.length > idx ? m.scores[idx] : undefined);
               return (
-                <div key={team.name} className="flex items-center justify-between gap-3 rounded-2xl border border-stadium-700/80 bg-stadium-950/85 px-4 py-4">
+                <div key={team.name} className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-canvas px-4 py-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <TeamCrest name={team.name} shortName={team.shortName} logoUrl={team.logoUrl} size="lg" />
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-bold text-white">{team.name}</div>
-                      <div className="font-mono text-[11px] uppercase text-slate-400">{team.shortName}</div>
+                      <div className="truncate text-sm font-bold text-ink">{team.name}</div>
+                      <div className="font-mono text-[11px] uppercase text-muted">{team.shortName}</div>
                     </div>
                   </div>
                   {score ? (
                     <div className="text-right font-mono tabular-nums">
-                      <div className="text-3xl font-extrabold text-white">{score.runs}/{score.wickets}</div>
-                      <div className="text-[11px] font-semibold text-teal-300">{score.oversDisplay} ov</div>
+                      <div className="text-3xl font-extrabold text-ink">{score.runs}/{score.wickets}</div>
+                      <div className="text-[11px] font-bold text-brand-600">{score.oversDisplay} ov</div>
                     </div>
                   ) : (
-                    <span className="font-mono text-xs text-slate-500">—</span>
+                    <span className="font-mono text-xs text-muted">—</span>
                   )}
                 </div>
               );
             })}
           </div>
 
-          <p className="text-sm font-semibold text-volt-300">{m.statusText}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-semibold text-brand-700">{m.statusText}</p>
+            <a
+              href="https://sportscore.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[11px] font-semibold text-brand-600 hover:underline"
+            >
+              Powered by SportScore ↗
+            </a>
+          </div>
         </div>
       </section>
 
-      <div className="flex gap-1.5 border-b border-stadium-800 pb-2.5" role="tablist">
+      <div className="flex items-start gap-2.5 rounded-2xl border border-line bg-soft/75 px-4 py-3 text-xs text-muted" role="note">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+        <p className="leading-relaxed">
+          <strong className="text-ink">Delivery-level feed:</strong> {data.bbbNotice}
+        </p>
+      </div>
+
+      <div className="flex gap-1.5 border-b border-line pb-2.5" role="tablist">
         {(
           [
             ['scorecard', 'Scorecard'],
@@ -422,7 +438,7 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
             aria-selected={activeTab === key}
             onClick={() => setActiveTab(key)}
             className={`rounded-xl px-4 py-2 text-xs font-bold uppercase tracking-wider transition ${
-              activeTab === key ? 'bg-volt-400 text-stadium-950 shadow-volt' : 'text-slate-300 hover:bg-stadium-850 hover:text-white'
+              activeTab === key ? 'bg-brand-600 text-white shadow-brand' : 'text-muted hover:bg-soft hover:text-ink'
             }`}
           >
             {label}
@@ -433,13 +449,13 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
       {activeTab === 'scorecard' && (
         <div className="panel-surface overflow-hidden">
           {!data.scorecardAvailable || !inn ? (
-            <div className="p-10 text-center text-sm text-slate-400">
+            <div className="p-10 text-center text-sm text-muted">
               SportScore has not published batting and bowling scorecards for this fixture yet.
             </div>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stadium-800 bg-stadium-850/70 px-5 py-3">
-                <h2 className="font-display text-lg font-bold uppercase tracking-wide text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-soft/60 px-5 py-3">
+                <h2 className="font-display text-lg font-bold uppercase tracking-wide text-ink">
                   {inn.inning} Scorecard
                 </h2>
                 <div className="flex flex-wrap gap-1.5">
@@ -449,7 +465,7 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
                       type="button"
                       onClick={() => setSelectedInning(idx)}
                       className={`rounded-lg px-3 py-1 font-mono text-xs font-bold transition ${
-                        selectedInning === idx ? 'bg-volt-400 text-stadium-950' : 'border border-stadium-700 bg-stadium-950 text-slate-300 hover:bg-stadium-800'
+                        selectedInning === idx ? 'bg-brand-600 text-white shadow-brand' : 'border border-line bg-surface text-muted hover:text-ink'
                       }`}
                     >
                       Inn {s.inningNumber} ({s.totalRuns})
@@ -460,7 +476,7 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-stadium-950/70 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  <thead className="bg-canvas font-mono text-[10px] uppercase tracking-wider text-muted">
                     <tr>
                       <th className="px-5 py-2.5">Batter</th>
                       <th className="px-2 py-2.5 text-right">R</th>
@@ -470,32 +486,32 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
                       <th className="px-5 py-2.5 text-right">SR</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stadium-800/70">
+                  <tbody className="divide-y divide-line">
                     {inn.batting.map((b, i) => (
-                      <tr key={`${b.name}-${i}`} className="hover:bg-stadium-850/40">
+                      <tr key={`${b.name}-${i}`} className="hover:bg-canvas">
                         <td className="px-5 py-2.5">
-                          <div className="font-semibold text-white">{b.name}{!b.out ? '*' : ''}</div>
-                          <div className="text-[11px] text-slate-500">{b.dismissalText}</div>
+                          <div className="font-semibold text-ink">{b.name}{!b.out ? '*' : ''}</div>
+                          <div className="text-[11px] text-muted">{b.dismissalText}</div>
                         </td>
-                        <td className="px-2 py-2.5 text-right font-mono font-bold tabular-nums text-white">{b.runs}</td>
-                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-slate-300">{b.balls}</td>
-                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-sky-300">{b.fours}</td>
-                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-volt-300">{b.sixes}</td>
-                        <td className="px-5 py-2.5 text-right font-mono tabular-nums text-teal-300">{b.strikeRate.toFixed(1)}</td>
+                        <td className="px-2 py-2.5 text-right font-mono font-bold tabular-nums text-ink">{b.runs}</td>
+                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-muted">{b.balls}</td>
+                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-sky-700">{b.fours}</td>
+                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-brand-700">{b.sixes}</td>
+                        <td className="px-5 py-2.5 text-right font-mono font-semibold tabular-nums text-ink">{b.strikeRate.toFixed(1)}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-y border-stadium-800 bg-stadium-950/60 px-5 py-2.5 font-mono text-xs text-slate-400">
-                <span>Extras: <strong className="text-white">{inn.extras}</strong></span>
-                <span className="font-bold text-volt-300">Total: {inn.totalRuns} ({inn.totalBalls} balls)</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-y border-line bg-soft/60 px-5 py-2.5 font-mono text-xs text-muted">
+                <span>Extras: <strong className="text-ink">{inn.extras}</strong></span>
+                <span className="font-bold text-brand-700">Total: {inn.totalRuns} ({inn.totalBalls} balls)</span>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-stadium-950/70 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  <thead className="bg-canvas font-mono text-[10px] uppercase tracking-wider text-muted">
                     <tr>
                       <th className="px-5 py-2.5">Bowler</th>
                       <th className="px-2 py-2.5 text-right">O</th>
@@ -505,15 +521,15 @@ const RealMatchCentre: React.FC<{ matchId: string }> = ({ matchId }) => {
                       <th className="px-5 py-2.5 text-right">Econ</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stadium-800/70">
+                  <tbody className="divide-y divide-line">
                     {inn.bowling.map((bw, i) => (
-                      <tr key={`${bw.name}-${i}`} className="hover:bg-stadium-850/40">
-                        <td className="px-5 py-2.5 font-semibold text-white">{bw.name}</td>
-                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-slate-300">{bw.oversDisplay}</td>
-                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-slate-400">{bw.maidens}</td>
-                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-slate-300">{bw.runs}</td>
-                        <td className="px-2 py-2.5 text-right font-mono font-bold tabular-nums text-volt-400">{bw.wickets}</td>
-                        <td className="px-5 py-2.5 text-right font-mono tabular-nums text-teal-300">{bw.economy.toFixed(2)}</td>
+                      <tr key={`${bw.name}-${i}`} className="hover:bg-canvas">
+                        <td className="px-5 py-2.5 font-semibold text-ink">{bw.name}</td>
+                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-muted">{bw.oversDisplay}</td>
+                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-muted">{bw.maidens}</td>
+                        <td className="px-2 py-2.5 text-right font-mono tabular-nums text-muted">{bw.runs}</td>
+                        <td className="px-2 py-2.5 text-right font-mono font-bold tabular-nums text-brand-700">{bw.wickets}</td>
+                        <td className="px-5 py-2.5 text-right font-mono tabular-nums text-ink">{bw.economy.toFixed(2)}</td>
                       </tr>
                     ))}
                   </tbody>

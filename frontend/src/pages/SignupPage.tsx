@@ -34,12 +34,12 @@ export const SignupPage: React.FC = () => {
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-14">
       <div className="panel-surface p-7 sm:p-8">
-        <h1 className="font-display text-3xl font-extrabold uppercase tracking-wide text-white">Join Krikbuzz Live</h1>
-        <p className="mt-1 text-xs text-slate-400">Create your free fan account to predict overs and chat live.</p>
+        <h1 className="font-display text-3xl font-extrabold uppercase tracking-wide text-ink">Join Krikbuzz Live</h1>
+        <p className="mt-1 text-xs text-muted">Create your free fan account to predict overs and chat live.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="signup-name" className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-slate-400">Display Name</label>
+            <label htmlFor="signup-name" className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">Display Name</label>
             <input
               id="signup-name"
               type="text"
@@ -53,7 +53,7 @@ export const SignupPage: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="signup-email" className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-slate-400">Email</label>
+            <label htmlFor="signup-email" className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">Email</label>
             <input
               id="signup-email"
               type="email"
@@ -67,7 +67,7 @@ export const SignupPage: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="signup-password" className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-slate-400">Password</label>
+            <label htmlFor="signup-password" className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">Password</label>
             <input
               id="signup-password"
               type="password"
@@ -82,7 +82,7 @@ export const SignupPage: React.FC = () => {
           </div>
 
           {error && (
-            <div role="alert" className="flex items-center gap-2 rounded-xl border border-signal-wicket/40 bg-signal-wicket/10 px-3 py-2.5 text-xs text-rose-200">
+            <div role="alert" className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-xs text-red-700">
               <AlertCircle className="h-4 w-4 shrink-0" />
               {error}
             </div>
@@ -94,9 +94,9 @@ export const SignupPage: React.FC = () => {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-slate-400">
+        <p className="mt-6 text-center text-xs text-muted">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-volt-400 hover:text-volt-300">
+          <Link to="/login" className="font-semibold text-brand-600 hover:underline">
             Log in
           </Link>
         </p>
