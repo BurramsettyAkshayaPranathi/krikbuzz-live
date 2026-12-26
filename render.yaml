@@ -31,3 +31,19 @@ services:
         value: "2800"
       - key: REDIS_ENABLED
         value: "false"
+
+  - type: web
+    name: krikbuzz-live-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://krikbuzz-live-backend-8qu3.onrender.com
+      - key: VITE_WS_URL
+        value: wss://krikbuzz-live-backend-8qu3.onrender.com/ws
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
