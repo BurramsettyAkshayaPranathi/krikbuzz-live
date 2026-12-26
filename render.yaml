@@ -3,8 +3,7 @@ services:
     name: krikbuzz-live-backend
     runtime: docker
     rootDir: backend
-    buildCommand: mvn -B clean package -DskipTests
-    startCommand: java -jar target/krikbuzz-live-backend-1.0.0.jar
+    dockerfilePath: ./Dockerfile
     plan: free
     healthCheckPath: /api/health
     envVars:
