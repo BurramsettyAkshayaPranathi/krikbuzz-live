@@ -160,6 +160,11 @@ public class CricketSimulatorService {
         Match match = matchRepository.findByIdForUpdate(matchId)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "MATCH_NOT_FOUND", "Match not found: " + matchId));
 
+        if ("REAL".equalsIgnoreCase(match.getDataSource())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "REAL_MATCH_SIMULATION_FORBIDDEN",
+                    "Cannot generate simulated deliveries for a real SportScore match.");
+        }
+
         Integer resetToCycle = null;
         if ("COMPLETED".equals(match.getStatus())) {
             int nextCycle = match.getMatchCycle() + 1;

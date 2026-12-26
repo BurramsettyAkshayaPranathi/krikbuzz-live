@@ -76,6 +76,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/ws", "/ws/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/matches", "/api/matches/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/feed", "/api/feed/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/matches/*/ask").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/matches/*/simulate").hasRole("ADMIN")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")

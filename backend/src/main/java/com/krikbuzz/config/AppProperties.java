@@ -11,6 +11,7 @@ public record AppProperties(
         Cors cors,
         Admin admin,
         Gemini gemini,
+        SportScore sportScore,
         Simulator simulator,
         Redis redis,
         Seed seed
@@ -36,6 +37,14 @@ public record AppProperties(
             return apiKey != null && !apiKey.isBlank() && !apiKey.startsWith("YOUR_");
         }
     }
+
+    public record SportScore(
+            String baseUrl,
+            boolean enabled,
+            int timeoutMs,
+            int matchesCacheTtlSeconds,
+            int detailCacheTtlSeconds
+    ) {}
 
     public record Simulator(
             boolean enabled,

@@ -12,7 +12,7 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode; requireRole?:
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-volt-400 border-t-transparent" />
       </div>
     );
   }
@@ -21,9 +21,9 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode; requireRole?:
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <div className="panel-surface p-8">
-          <h1 className="text-xl font-bold text-white">Access Restricted</h1>
+          <h1 className="font-display text-2xl font-extrabold uppercase text-white">Access Restricted</h1>
           <p className="mt-2 text-sm text-slate-400">
-            This page requires <span className="font-mono text-emerald-400">{requireRole}</span> privileges enforced on the server.
+            This page requires <span className="font-mono text-volt-300">{requireRole}</span> privileges enforced on the server.
           </p>
         </div>
       </div>

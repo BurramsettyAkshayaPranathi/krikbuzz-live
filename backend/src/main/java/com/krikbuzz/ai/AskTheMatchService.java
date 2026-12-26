@@ -1,11 +1,13 @@
 package com.krikbuzz.ai;
 
 import com.krikbuzz.dto.AskDtos.AskResponse;
+import com.krikbuzz.dto.CricketFeedDtos.*;
 import com.krikbuzz.entity.BallDelivery;
 import com.krikbuzz.entity.InningsState;
 import com.krikbuzz.entity.Match;
 import com.krikbuzz.entity.PlayerStats;
 import com.krikbuzz.exception.ApiException;
+import com.krikbuzz.external.SportScoreService;
 import com.krikbuzz.repository.BallDeliveryRepository;
 import com.krikbuzz.repository.InningsStateRepository;
 import com.krikbuzz.repository.MatchRepository;
@@ -52,25 +54,24 @@ public class AskTheMatchService {
     private final InningsStateRepository inningsRepository;
     private final PlayerStatsRepository playerStatsRepository;
     private final BallDeliveryRepository ballRepository;
+    private final SportScoreService sportScoreService;
     private final GeminiClient geminiClient;
 
     public AskTheMatchService(MatchRepository matchRepository,
                               InningsStateRepository inningsRepository,
                               PlayerStatsRepository playerStatsRepository,
                               BallDeliveryRepository ballRepository,
+                              SportScoreService sportScoreService,
                               GeminiClient geminiClient) {
         this.matchRepository = matchRepository;
         this.inningsRepository = inningsRepository;
         this.playerStatsRepository = playerStatsRepository;
         this.ballRepository = ballRepository;
+        this.sportScoreService = sportScoreService;
         this.geminiClient = geminiClient;
     }
 
-    @Transactional(readOnly = true)
     public AskResponse ask(String matchId, String rawQuestion) {
-        Match match = matchRepository.findById(matchId)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "MATCH_NOT_FOUND", "Match not found"));
-
         String question = rawQuestion.trim();
         String q = question.toLowerCase(Locale.ROOT);
 
@@ -82,6 +83,13 @@ public class AskTheMatchService {
                         true, true, "GUARDRAIL", List.of()
                 );
             }
+        }
+
+        Match match = matchRepository.findById(matchId).orElse(null);
+
+        // Real SportScore match: ground strictly in verified scorecard & match info (no simulated data!)
+        if (match == null || "REAL".equalsIgnoreCase(match.getDataSource())) {
+            return askRealMatch(matchId, question, q);
         }
 
         List<InningsState> inningsList = inningsRepository.findByMatchIdOrderByInningsNumberAsc(matchId);
@@ -114,6 +122,99 @@ public class AskTheMatchService {
 
         // Guardrail 3: Deterministic grounded fallback answerer (zero hallucination!)
         return deterministicAnswer(q, facts);
+    }
+
+    private AskResponse askRealMatch(String matchId, String question, String q) {
+        FeedMatchDetailResponse detail = sportScoreService.getRealMatchDetail(matchId);
+        if (detail.match() == null) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "MATCH_NOT_FOUND",
+                    "Match not found or unavailable from SportScore.");
+        }
+        FeedMatchDto m = detail.match();
+        StringBuilder sb = new StringBuilder();
+        List<String> tags = new ArrayList<>();
+        sb.append(String.format("Real Match (SportScore): %s | Competition: %s | Venue: %s | Status: %s (%s)\n",
+                m.title(), m.competition(), m.venue(), m.statusCategory(), m.statusText()));
+        if (m.resultText() != null) sb.append("Result: ").append(m.resultText()).append("\n");
+        tags.add("sportscore_match_info");
+
+        if (!m.scores().isEmpty()) {
+            for (FeedScoreDto s : m.scores()) {
+                sb.append(String.format("Score: %s — %d/%d (%s ov)\n", s.inning(), s.runs(), s.wickets(), s.oversDisplay()));
+            }
+            tags.add("sportscore_scores");
+        }
+
+        FeedBattingRowDto topBatter = null;
+        FeedBowlingRowDto topBowler = null;
+        if (detail.scorecardAvailable()) {
+            tags.add("sportscore_scorecard");
+            for (FeedScorecardInningDto inn : detail.scorecard()) {
+                sb.append("Innings ").append(inn.inningNumber()).append(" Scorecard (")
+                  .append(inn.totalRuns()).append(" runs, extras ").append(inn.extras()).append("):\n");
+                for (FeedBattingRowDto b : inn.batting()) {
+                    if (topBatter == null || b.runs() > topBatter.runs()) topBatter = b;
+                }
+                for (FeedBowlingRowDto bw : inn.bowling()) {
+                    if (topBowler == null || bw.wickets() > topBowler.wickets()
+                            || (bw.wickets() == topBowler.wickets() && bw.runs() < topBowler.runs())) {
+                        topBowler = bw;
+                    }
+                }
+                String batSummary = inn.batting().stream()
+                        .sorted(Comparator.comparingInt(FeedBattingRowDto::runs).reversed())
+                        .limit(5)
+                        .map(b -> String.format("%s %d(%d)", b.name(), b.runs(), b.balls()))
+                        .collect(Collectors.joining(", "));
+                String bowlSummary = inn.bowling().stream()
+                        .sorted(Comparator.comparingInt(FeedBowlingRowDto::wickets).reversed())
+                        .limit(4)
+                        .map(bw -> String.format("%s %d/%d(%s)", bw.name(), bw.wickets(), bw.runs(), bw.oversDisplay()))
+                        .collect(Collectors.joining(", "));
+                if (!batSummary.isEmpty()) sb.append("Top Batters: ").append(batSummary).append("\n");
+                if (!bowlSummary.isEmpty()) sb.append("Top Bowlers: ").append(bowlSummary).append("\n");
+            }
+        }
+        sb.append("Delivery-level data: unavailable from SportScore.\n");
+
+        if (geminiClient.isConfigured()) {
+            String prompt = "MATCH_FACTS:\n" + sb + "\n\nUSER_QUESTION: " + question;
+            Optional<String> reply = geminiClient.generate(SYSTEM_PROMPT, prompt, 0.0, 180);
+            if (reply.isPresent()) {
+                String answer = reply.get().trim();
+                boolean refused = answer.toUpperCase(Locale.ROOT).startsWith("REFUSE:");
+                if (refused) answer = answer.substring("REFUSE:".length()).trim();
+                return new AskResponse(answer, true, refused, "GEMINI", tags);
+            }
+        }
+
+        if (q.contains("last over") || q.contains("previous over") || q.contains("ball by ball") || q.contains("commentary")) {
+            return new AskResponse(
+                    "Delivery-level ball-by-ball details are not provided by SportScore for this real match. Verified scorecard data only is shown.",
+                    true, true, "SPORTSCORE_GROUNDED", tags);
+        }
+        if ((q.contains("top scorer") || q.contains("highest") || q.contains("most runs")) && topBatter != null) {
+            return new AskResponse(
+                    String.format("Top scorer from the verified SportScore scorecard is %s with %d runs off %d balls (%dx4, %dx6, %s).",
+                            topBatter.name(), topBatter.runs(), topBatter.balls(), topBatter.fours(), topBatter.sixes(), topBatter.dismissalText()),
+                    true, false, "SPORTSCORE_GROUNDED", tags);
+        }
+        if ((q.contains("top bowler") || q.contains("most wickets") || q.contains("best bowler")) && topBowler != null) {
+            return new AskResponse(
+                    String.format("Leading bowler from the verified SportScore scorecard is %s with %d/%d in %s overs (Econ %.2f).",
+                            topBowler.name(), topBowler.wickets(), topBowler.runs(), topBowler.oversDisplay(), topBowler.economy()),
+                    true, false, "SPORTSCORE_GROUNDED", tags);
+        }
+        if (!m.scores().isEmpty() && (q.contains("score") || q.contains("status") || q.contains("match") || q.contains("runs") || q.contains("wicket"))) {
+            String scoreLine = m.scores().stream()
+                    .map(s -> s.inning() + ": " + s.runs() + "/" + s.wickets() + " (" + s.oversDisplay() + " ov)")
+                    .collect(Collectors.joining(" · "));
+            return new AskResponse(m.title() + " — " + scoreLine + ". Status: " + m.statusText() + ".",
+                    true, false, "SPORTSCORE_GROUNDED", tags);
+        }
+        return new AskResponse(
+                "Based on verified SportScore data for " + m.title() + ": " + m.statusText() + ". Delivery-level stats are unavailable.",
+                true, !detail.scorecardAvailable(), "SPORTSCORE_GROUNDED", tags);
     }
 
     private MatchFacts buildFacts(Match match, List<InningsState> inningsList,

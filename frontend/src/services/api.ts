@@ -5,6 +5,9 @@ import type {
   AuthResponse,
   BallDto,
   ChatMessageDto,
+  CompetitionListResponse,
+  FeedMatchDetailResponse,
+  FeedMatchesResponse,
   LeaderboardResponse,
   MatchDetailDto,
   MatchSummaryDto,
@@ -92,6 +95,13 @@ export const chatApi = {
 export const askApi = {
   ask: async (matchId: string, question: string) =>
     (await api.post<AskResponse>(`/api/matches/${matchId}/ask`, { question })).data,
+};
+
+export const feedApi = {
+  matches: async () => (await api.get<FeedMatchesResponse>('/api/feed/matches')).data,
+  matchDetail: async (matchId: string) =>
+    (await api.get<FeedMatchDetailResponse>(`/api/feed/matches/${encodeURIComponent(matchId)}`)).data,
+  competitions: async () => (await api.get<CompetitionListResponse>('/api/feed/competitions')).data,
 };
 
 export const adminApi = {

@@ -2,6 +2,7 @@ package com.krikbuzz.controller;
 
 import com.krikbuzz.ai.GeminiClient;
 import com.krikbuzz.config.AppProperties;
+import com.krikbuzz.external.SportScoreService;
 import com.krikbuzz.repository.*;
 import com.krikbuzz.simulator.CricketSimulatorService;
 import com.krikbuzz.websocket.MatchSessionRegistry;
@@ -24,6 +25,7 @@ public class AdminController {
     private final MatchSessionRegistry sessionRegistry;
     private final CricketSimulatorService simulatorService;
     private final GeminiClient geminiClient;
+    private final SportScoreService sportScoreService;
     private final AppProperties properties;
 
     public AdminController(UserRepository userRepository,
@@ -34,6 +36,7 @@ public class AdminController {
                            MatchSessionRegistry sessionRegistry,
                            CricketSimulatorService simulatorService,
                            GeminiClient geminiClient,
+                           SportScoreService sportScoreService,
                            AppProperties properties) {
         this.userRepository = userRepository;
         this.matchRepository = matchRepository;
@@ -43,6 +46,7 @@ public class AdminController {
         this.sessionRegistry = sessionRegistry;
         this.simulatorService = simulatorService;
         this.geminiClient = geminiClient;
+        this.sportScoreService = sportScoreService;
         this.properties = properties;
     }
 
@@ -61,6 +65,7 @@ public class AdminController {
         data.put("simulatorIntervalMs", properties.simulator().intervalMs());
         data.put("geminiConfigured", geminiClient.isConfigured());
         data.put("redisEnabled", properties.redis().enabled());
+        data.put("sportScore", sportScoreService.buildStatus());
         return data;
     }
 

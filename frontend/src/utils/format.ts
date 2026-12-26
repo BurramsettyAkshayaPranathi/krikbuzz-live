@@ -7,10 +7,10 @@ export function formatTime(iso: string): string {
 }
 
 export function ballChipStyle(label: string, wicket: boolean): string {
-  if (wicket) return 'bg-rose-500/20 text-rose-300 border-rose-500/50';
-  if (label === '6') return 'bg-emerald-500 text-pitch-950 border-emerald-400 font-bold';
-  if (label === '4') return 'bg-sky-500/20 text-sky-300 border-sky-500/50 font-bold';
-  if (label.includes('Wd') || label.includes('Nb')) return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-  if (label === '0') return 'bg-pitch-800 text-slate-400 border-pitch-700';
-  return 'bg-pitch-800 text-slate-100 border-pitch-600';
+  if (wicket) return 'bg-signal-wicket/20 text-rose-200 border-signal-wicket/60 font-bold';
+  if (label === '6') return 'bg-volt-400 text-stadium-950 border-volt-300 font-extrabold';
+  if (label === '4') return 'bg-signal-four/20 text-sky-200 border-signal-four/60 font-bold';
+  if (label.includes('Wd') || label.includes('Nb')) return 'bg-signal-warn/20 text-amber-200 border-signal-warn/50 font-semibold';
+  if (label === '0') return 'bg-stadium-800/90 text-slate-400 border-stadium-700';
+  return 'bg-teal-500/15 text-teal-200 border-teal-500/40 font-semibold';
 }

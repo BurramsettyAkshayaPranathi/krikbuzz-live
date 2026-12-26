@@ -6,9 +6,9 @@ import { useAuth } from '../context/AuthContext';
 import type { InningsDto, MatchSummaryDto, PredictionBucket, PredictionDto } from '../types';
 
 const BUCKETS: { value: PredictionBucket; label: string; hint: string }[] = [
-  { value: '0-5', label: '0–5 runs', hint: 'Tight over' },
-  { value: '6-10', label: '6–10 runs', hint: 'Balanced over' },
-  { value: '11+', label: '11+ runs', hint: 'Big over' },
+  { value: '0-5', label: '0–5', hint: 'Tight over' },
+  { value: '6-10', label: '6–10', hint: 'Balanced' },
+  { value: '11+', label: '11+', hint: 'Big over' },
 ];
 
 interface Props {
@@ -22,7 +22,6 @@ export const PredictionPanel: React.FC<Props> = ({ match, currentInnings, myPred
   const { user } = useAuth();
   const legalBalls = currentInnings?.legalBalls ?? 0;
   const activeOver = Math.floor(legalBalls / 6) + 1;
-  // Next unlocked over is always activeOver + 1 once match started (or Over 1 before any ball)
   const suggestedOver = match.lastSeq === 0 && legalBalls === 0 ? 1 : Math.min(match.totalOvers, activeOver + 1);
 
   const [selectedOver, setSelectedOver] = useState<number>(suggestedOver);
@@ -44,7 +43,7 @@ export const PredictionPanel: React.FC<Props> = ({ match, currentInnings, myPred
     setSubmitting(true);
     try {
       await predictionApi.place(match.id, match.currentInnings, targetOver, selectedBucket);
-      setSuccess(`Locked prediction ${selectedBucket} for Inn ${match.currentInnings}, Over ${targetOver}!`);
+      setSuccess(`Locked ${selectedBucket} for Inn ${match.currentInnings}, Over ${targetOver}.`);
       onPredicted();
     } catch (err) {
       setError(extractErrorMessage(err, 'Unable to submit prediction'));
@@ -54,43 +53,41 @@ export const PredictionPanel: React.FC<Props> = ({ match, currentInnings, myPred
   };
 
   return (
-    <div className="panel-surface flex flex-col">
-      <div className="flex items-center justify-between border-b border-pitch-800 px-4 py-3">
-        <h2 className="inline-flex items-center gap-2 text-sm font-semibold text-white">
-          <Target className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+    <div className="panel-surface overflow-hidden">
+      <div className="flex items-center justify-between border-b border-stadium-800 bg-stadium-850/70 px-4 py-3">
+        <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-white">
+          <Target className="h-4 w-4 text-volt-400" aria-hidden="true" />
           Over Predictions
         </h2>
-        <span className="text-[11px] text-slate-400">10 pts exact · 3 pts adjacent</span>
+        <span className="font-mono text-[10px] text-teal-300">10 exact · 3 near</span>
       </div>
 
       <div className="space-y-4 p-4">
         {!user ? (
-          <div className="rounded-lg border border-pitch-700 bg-pitch-950/60 p-4 text-center">
-            <p className="text-sm text-slate-300">Log in to predict runs for the next over and climb the leaderboard.</p>
+          <div className="rounded-xl border border-stadium-700 bg-stadium-950/70 p-4 text-center">
+            <p className="text-xs text-slate-300">Log in to predict next-over runs and climb the live leaderboard.</p>
             <Link to="/login" className="btn-primary mt-3 px-4 py-2 text-xs">Log in to Predict</Link>
           </div>
         ) : matchClosed ? (
-          <div className="flex items-center gap-2 rounded-lg border border-pitch-700 bg-pitch-950/60 p-3 text-xs text-slate-400">
+          <div className="flex items-center gap-2 rounded-xl border border-stadium-700 bg-stadium-950/70 p-3 text-xs text-slate-400">
             <Lock className="h-4 w-4 shrink-0" />
-            Predictions are paused until the next innings/match starts.
+            Predictions are paused until the next innings or match cycle begins.
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="flex items-center justify-between gap-2 text-xs">
               <label htmlFor="pred-over" className="text-slate-400">
-                Innings {match.currentInnings} · Target Over
+                Inn {match.currentInnings} · Next Open Over
               </label>
               <select
                 id="pred-over"
                 value={targetOver}
                 onChange={(e) => setSelectedOver(Number(e.target.value))}
-                className="rounded-md border border-pitch-700 bg-pitch-950 px-2.5 py-1 font-mono text-xs text-white focus:border-emerald-500 focus:outline-none"
+                className="rounded-lg border border-stadium-700 bg-stadium-950 px-2.5 py-1 font-mono text-xs text-white focus:border-volt-400 focus:outline-none"
               >
                 {Array.from({ length: Math.max(0, match.totalOvers - suggestedOver + 1) }, (_, idx) => suggestedOver + idx).map(
                   (ov) => (
-                    <option key={ov} value={ov}>
-                      Over {ov}
-                    </option>
+                    <option key={ov} value={ov}>Over {ov}</option>
                   )
                 )}
               </select>
@@ -106,13 +103,13 @@ export const PredictionPanel: React.FC<Props> = ({ match, currentInnings, myPred
                     role="radio"
                     aria-checked={active}
                     onClick={() => setSelectedBucket(b.value)}
-                    className={`rounded-lg border px-2 py-2.5 text-center transition ${
+                    className={`rounded-xl border px-2 py-2.5 text-center transition ${
                       active
-                        ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
-                        : 'border-pitch-700 bg-pitch-950 text-slate-300 hover:border-pitch-600'
+                        ? 'border-volt-400 bg-volt-400/15 text-volt-300 shadow-volt'
+                        : 'border-stadium-700 bg-stadium-950 text-slate-300 hover:border-stadium-600'
                     }`}
                   >
-                    <div className="font-mono text-xs font-bold">{b.label}</div>
+                    <div className="font-mono text-sm font-bold">{b.label}</div>
                     <div className="mt-0.5 text-[10px] text-slate-400">{b.hint}</div>
                   </button>
                 );
@@ -120,24 +117,24 @@ export const PredictionPanel: React.FC<Props> = ({ match, currentInnings, myPred
             </div>
 
             {alreadyPredicted ? (
-              <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                Predicted <strong className="font-mono">{alreadyPredicted.bucket}</strong> for Over {targetOver}. Awaiting result.
+              <div className="flex items-center gap-2 rounded-xl border border-teal-400/35 bg-teal-500/10 px-3 py-2 text-xs text-teal-200">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-300" />
+                Locked <strong className="font-mono">{alreadyPredicted.bucket}</strong> for Over {targetOver}. Awaiting result.
               </div>
             ) : (
-              <button type="submit" disabled={submitting} className="btn-primary w-full py-2 text-xs">
-                {submitting ? 'Submitting…' : `Lock Prediction (${selectedBucket}) for Over ${targetOver}`}
+              <button type="submit" disabled={submitting} className="btn-primary w-full py-2.5 text-xs">
+                {submitting ? 'Locking pick…' : `Lock ${selectedBucket} for Over ${targetOver}`}
               </button>
             )}
 
             {error && (
-              <div role="alert" className="flex items-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+              <div role="alert" className="flex items-center gap-2 rounded-xl border border-signal-wicket/40 bg-signal-wicket/10 px-3 py-2 text-xs text-rose-200">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 {error}
               </div>
             )}
             {success && (
-              <div role="status" className="flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
+              <div role="status" className="flex items-center gap-2 rounded-xl border border-volt-400/40 bg-volt-400/10 px-3 py-2 text-xs text-volt-200">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 {success}
               </div>
@@ -146,24 +143,22 @@ export const PredictionPanel: React.FC<Props> = ({ match, currentInnings, myPred
         )}
 
         {myPredictions.length > 0 && (
-          <div className="border-t border-pitch-800 pt-3">
-            <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Your Recent Picks
-            </h3>
+          <div className="border-t border-stadium-800 pt-3">
+            <h3 className="mb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">Your Picks</h3>
             <div className="max-h-40 space-y-1.5 overflow-y-auto">
               {myPredictions.map((p) => (
                 <div
                   key={p.id}
-                  className="flex items-center justify-between rounded-md border border-pitch-800 bg-pitch-950/70 px-2.5 py-1.5 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-stadium-800 bg-stadium-950/80 px-3 py-1.5 text-xs"
                 >
                   <span className="font-mono text-slate-300">
-                    Inn {p.innings} · Ov {p.over} → <strong className="text-white">{p.bucket}</strong>
+                    I{p.innings}·Ov{p.over} → <strong className="text-white">{p.bucket}</strong>
                   </span>
                   {p.scored ? (
                     <span
-                      className={`font-mono font-semibold ${
+                      className={`font-mono font-bold ${
                         p.pointsAwarded === 10
-                          ? 'text-emerald-400'
+                          ? 'text-volt-400'
                           : p.pointsAwarded === 3
                           ? 'text-amber-300'
                           : 'text-slate-500'
@@ -172,7 +167,7 @@ export const PredictionPanel: React.FC<Props> = ({ match, currentInnings, myPred
                       {p.actualRuns}r ({p.actualBucket}) · +{p.pointsAwarded}
                     </span>
                   ) : (
-                    <span className="text-[11px] text-sky-400">Pending</span>
+                    <span className="font-mono text-[10px] uppercase text-teal-300">Pending</span>
                   )}
                 </div>
               ))}

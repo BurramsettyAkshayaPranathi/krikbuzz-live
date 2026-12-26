@@ -191,6 +191,121 @@ export interface AskResponse {
   factsUsed: string[];
 }
 
+export interface SportScoreStatusDto {
+  providerName: string;
+  attributionUrl: string;
+  enabled: boolean;
+  available: boolean;
+  bbbStatus: string;
+  message: string;
+  lastSyncedAt: string | null;
+  cachedMatches: number;
+  cachedCompetitions: number;
+}
+
+export interface FeedTeamDto {
+  name: string;
+  shortName: string;
+  logoUrl: string | null;
+}
+
+export interface FeedScoreDto {
+  inning: string;
+  runs: number;
+  wickets: number;
+  oversDisplay: string;
+  superOver: boolean;
+}
+
+export interface FeedMatchDto {
+  id: string;
+  providerMatchId: string | null;
+  slug: string | null;
+  dataSource: 'REAL' | 'DEMO';
+  title: string;
+  competition: string;
+  competitionLogo: string | null;
+  competitionSlug: string | null;
+  popularCompetition: boolean;
+  country: string | null;
+  format: string;
+  venue: string;
+  dateTimeGmt: string | null;
+  statusCategory: 'LIVE' | 'UPCOMING' | 'COMPLETED';
+  statusText: string;
+  resultText: string | null;
+  winner: string | null;
+  tossSummary: string | null;
+  bbbEnabled: boolean;
+  bbbStatus: string;
+  teams: FeedTeamDto[];
+  scores: FeedScoreDto[];
+  updatedAt: string;
+}
+
+export interface CompetitionDto {
+  slug: string;
+  name: string;
+  logoUrl: string | null;
+  country: string | null;
+  popular: boolean;
+  matchCount: number;
+  liveCount: number;
+}
+
+export interface FeedMatchesResponse {
+  featured: FeedMatchDto | null;
+  demoMatch: FeedMatchDto | null;
+  live: FeedMatchDto[];
+  upcoming: FeedMatchDto[];
+  completed: FeedMatchDto[];
+  competitions: CompetitionDto[];
+  provider: SportScoreStatusDto;
+}
+
+export interface FeedBattingRowDto {
+  name: string;
+  dismissalText: string;
+  runs: number;
+  balls: number;
+  fours: number;
+  sixes: number;
+  strikeRate: number;
+  out: boolean;
+}
+
+export interface FeedBowlingRowDto {
+  name: string;
+  oversDisplay: string;
+  maidens: number;
+  runs: number;
+  wickets: number;
+  economy: number;
+}
+
+export interface FeedScorecardInningDto {
+  inningNumber: number;
+  inning: string;
+  totalRuns: number;
+  totalBalls: number;
+  extras: number;
+  batting: FeedBattingRowDto[];
+  bowling: FeedBowlingRowDto[];
+}
+
+export interface FeedMatchDetailResponse {
+  match: FeedMatchDto | null;
+  scorecard: FeedScorecardInningDto[];
+  bbbNotice: string;
+  scorecardAvailable: boolean;
+  provider: SportScoreStatusDto;
+}
+
+export interface CompetitionListResponse {
+  competitions: CompetitionDto[];
+  provider: SportScoreStatusDto;
+}
+
 export interface AdminOverview {
   usersCount: number;
   matchesCount: number;
@@ -203,4 +318,5 @@ export interface AdminOverview {
   simulatorIntervalMs: number;
   geminiConfigured: boolean;
   redisEnabled: boolean;
+  sportScore?: SportScoreStatusDto;
 }

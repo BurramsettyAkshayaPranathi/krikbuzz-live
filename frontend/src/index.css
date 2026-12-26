@@ -4,14 +4,28 @@
 
 @layer base {
   html {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    background-color: #05080f;
+    color: #f4f7fb;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% -10%, rgba(20, 184, 166, 0.14), transparent 60%),
+      radial-gradient(ellipse 55% 35% at 88% 12%, rgba(163, 230, 53, 0.08), transparent 65%);
+    background-attachment: fixed;
   }
 
   :focus-visible {
-    outline: 2px solid #10b981;
+    outline: 2px solid #a3e635;
     outline-offset: 2px;
   }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.015em;
 }
 
 .tabular-nums {
@@ -19,22 +33,41 @@
 }
 
 .panel-surface {
-  @apply bg-pitch-900 border border-pitch-700/80 rounded-xl;
+  @apply rounded-2xl border border-slate-700/90 bg-slate-900 shadow-lg;
+}
+
+.panel-soft {
+  @apply rounded-xl border border-stadium-700/70 bg-stadium-850/90;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-pitch-950 transition hover:bg-emerald-400 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-volt-400 px-4 py-2.5 text-sm font-bold text-stadium-950 transition duration-150 hover:bg-volt-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45;
+}
+
+.btn-teal {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-teal-500/40 bg-teal-500/15 px-4 py-2.5 text-sm font-semibold text-teal-300 transition duration-150 hover:border-teal-400/60 hover:bg-teal-500/25 disabled:cursor-not-allowed disabled:opacity-45;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-pitch-700 bg-pitch-850 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-pitch-600 hover:bg-pitch-800 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stadium-700 bg-stadium-850 px-4 py-2.5 text-sm font-medium text-slate-200 transition duration-150 hover:border-stadium-600 hover:bg-stadium-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-45;
 }
 
 .input-field {
-  @apply w-full rounded-lg border border-pitch-700 bg-pitch-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500;
+  @apply w-full rounded-xl border border-stadium-700 bg-stadium-950/90 px-3.5 py-2.5 text-sm text-ice placeholder-slate-500 transition focus:border-volt-400 focus:outline-none focus:ring-1 focus:ring-volt-400/60;
 }
 
-/* Subtle scrollbar for dense live feeds */
+.broadcast-pill-live {
+  @apply inline-flex items-center gap-1.5 rounded-md bg-signal-live/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-rose-300 ring-1 ring-inset ring-signal-live/35;
+}
+
+.broadcast-pill-demo {
+  @apply inline-flex items-center gap-1 rounded-md bg-volt-400/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-volt-300 ring-1 ring-inset ring-volt-400/35;
+}
+
+.broadcast-pill-real {
+  @apply inline-flex items-center gap-1 rounded-md bg-teal-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-teal-300 ring-1 ring-inset ring-teal-400/30;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -43,17 +76,33 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1f2f4b;
+  background: #22304a;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2d4164;
+  background: #314468;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
 }
 .animate-live-dot {
-  animation: pulse-dot 1.8s ease-in-out infinite;
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes slide-in-ball {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-ball-in {
+  animation: slide-in-ball 260ms ease-out;
 }

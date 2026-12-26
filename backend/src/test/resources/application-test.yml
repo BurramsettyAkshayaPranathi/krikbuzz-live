@@ -34,6 +34,12 @@ app:
     api-key: ""
     model: gemini-2.0-flash
     timeout-ms: 2000
+  sport-score:
+    base-url: https://sportscore.com
+    enabled: false
+    timeout-ms: 2000
+    matches-cache-ttl-seconds: 45
+    detail-cache-ttl-seconds: 45
   simulator:
     enabled: false
     interval-ms: 5000

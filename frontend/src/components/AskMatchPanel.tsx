@@ -39,7 +39,6 @@ export const AskMatchPanel: React.FC<{ matchId: string }> = ({ matchId }) => {
     }
   };
 
-  // Bonus feature: Voice-based Ask the Match (Web Speech API)
   const handleVoice = () => {
     const w = window as unknown as {
       SpeechRecognition?: new () => {
@@ -79,15 +78,15 @@ export const AskMatchPanel: React.FC<{ matchId: string }> = ({ matchId }) => {
   };
 
   return (
-    <div className="panel-surface flex flex-col">
-      <div className="flex items-center justify-between border-b border-pitch-800 px-4 py-3">
-        <h2 className="inline-flex items-center gap-2 text-sm font-semibold text-white">
-          <Sparkles className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+    <div className="panel-surface overflow-hidden">
+      <div className="flex items-center justify-between border-b border-stadium-800 bg-stadium-850/70 px-5 py-3">
+        <h2 className="inline-flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-white">
+          <Sparkles className="h-4 w-4 text-volt-400" aria-hidden="true" />
           Ask the Match AI
         </h2>
-        <span className="inline-flex items-center gap-1 text-[11px] text-emerald-300">
+        <span className="inline-flex items-center gap-1 rounded-md bg-teal-500/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-teal-300">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          DB-Grounded
+          Verified Facts Only
         </span>
       </div>
 
@@ -99,7 +98,7 @@ export const AskMatchPanel: React.FC<{ matchId: string }> = ({ matchId }) => {
               type="button"
               onClick={() => submitQuestion(s)}
               disabled={loading}
-              className="rounded-full border border-pitch-700 bg-pitch-950 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-emerald-500/50 hover:text-emerald-300"
+              className="rounded-lg border border-stadium-700 bg-stadium-950 px-2.5 py-1 text-[11px] font-medium text-slate-300 transition hover:border-volt-400/50 hover:text-volt-300"
             >
               {s}
             </button>
@@ -119,42 +118,42 @@ export const AskMatchPanel: React.FC<{ matchId: string }> = ({ matchId }) => {
             type="text"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Ask about scores, top scorer, run rate, last over…"
+            placeholder="Ask about scores, top scorer, run rate, wickets…"
             className="input-field py-2 text-xs"
           />
           <button
             type="button"
             onClick={handleVoice}
-            className={`btn-secondary px-3 py-2 ${listening ? 'border-rose-500 text-rose-300' : ''}`}
+            className={`btn-secondary px-3 py-2 ${listening ? 'border-signal-wicket text-rose-300' : ''}`}
             aria-label="Ask using voice"
             title="Voice input"
           >
             {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
           </button>
-          <button type="submit" disabled={loading || !question.trim()} className="btn-primary px-3 py-2" aria-label="Submit question">
+          <button type="submit" disabled={loading || !question.trim()} className="btn-primary px-3.5 py-2" aria-label="Submit question">
             <Send className="h-4 w-4" />
           </button>
         </form>
 
         {error && (
-          <div role="alert" className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+          <div role="alert" className="rounded-xl border border-signal-wicket/40 bg-signal-wicket/10 px-3 py-2 text-xs text-rose-200">
             {error}
           </div>
         )}
 
         <div className="max-h-72 space-y-2.5 overflow-y-auto">
           {history.map((item, idx) => (
-            <div key={idx} className="rounded-lg border border-pitch-800 bg-pitch-950/70 p-3 text-xs">
-              <div className="font-medium text-slate-300">Q: {item.question}</div>
+            <div key={idx} className="rounded-xl border border-stadium-800 bg-stadium-950/85 p-3.5 text-xs">
+              <div className="font-semibold text-white">Q: {item.question}</div>
               <div
-                className={`mt-1.5 flex items-start gap-2 ${
-                  item.response.refused ? 'text-amber-300' : 'text-emerald-200'
+                className={`mt-2 flex items-start gap-2 ${
+                  item.response.refused ? 'text-amber-200' : 'text-teal-100'
                 }`}
               >
                 {item.response.refused ? (
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
                 ) : (
-                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-volt-400" />
                 )}
                 <div className="space-y-1">
                   <p className="leading-relaxed">{item.response.answer}</p>

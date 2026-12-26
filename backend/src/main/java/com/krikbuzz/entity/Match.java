@@ -59,6 +59,12 @@ public class Match {
     @Column(name = "match_cycle", nullable = false)
     private int matchCycle = 1;
 
+    @Column(name = "data_source", nullable = false, length = 20)
+    private String dataSource = "DEMO";
+
+    @Column(name = "bbb_enabled", nullable = false)
+    private boolean bbbEnabled = true;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -101,6 +107,10 @@ public class Match {
     public void setResultSummary(String resultSummary) { this.resultSummary = resultSummary; }
     public int getMatchCycle() { return matchCycle; }
     public void setMatchCycle(int matchCycle) { this.matchCycle = matchCycle; }
+    public String getDataSource() { return dataSource; }
+    public void setDataSource(String dataSource) { this.dataSource = dataSource; }
+    public boolean isBbbEnabled() { return bbbEnabled; }
+    public void setBbbEnabled(boolean bbbEnabled) { this.bbbEnabled = bbbEnabled; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }

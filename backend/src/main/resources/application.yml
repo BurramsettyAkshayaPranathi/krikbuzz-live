@@ -68,6 +68,12 @@ app:
     model: ${GEMINI_MODEL:gemini-2.0-flash}
     base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
     timeout-ms: ${GEMINI_TIMEOUT_MS:8000}
+  sport-score:
+    base-url: ${SPORTSCORE_BASE_URL:https://sportscore.com}
+    enabled: ${SPORTSCORE_ENABLED:true}
+    timeout-ms: ${SPORTSCORE_TIMEOUT_MS:8000}
+    matches-cache-ttl-seconds: ${SPORTSCORE_MATCHES_CACHE_TTL:45}
+    detail-cache-ttl-seconds: ${SPORTSCORE_DETAIL_CACHE_TTL:45}
   simulator:
     enabled: ${SIMULATOR_ENABLED:true}
     interval-ms: ${SIMULATOR_INTERVAL_MS:2800}
