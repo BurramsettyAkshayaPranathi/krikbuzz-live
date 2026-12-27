@@ -2,6 +2,11 @@
 
 > **Every Ball. Every Moment. Every Fan.**
 
+
+> **Note for reviewers:** The backend is hosted on Render's free tier and sleeps when idle.
+> The first load may take about a minute. Please wait, then refresh if needed.
+> After that, the app responds normally.
+
 A real-time cricket broadcast match centre combining **live SportScore cricket matches & scorecards** with an independent **always-live Demo Arena (`id = demo`)**, sub-second **WebSocket delivery + race-free sequence replay**, **over predictions & live leaderboard**, **rate-limited & AI-moderated fan chat**, and **grounded Gemini AI** commentary and Q&A.
 
 Real match data is **Powered by [SportScore](https://sportscore.com/)**.
