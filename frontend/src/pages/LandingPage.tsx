@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search, AlertCircle, RefreshCw, ShieldCheck, Zap, Radio } from 'lucide-react';
 import { feedApi } from '../services/api';
@@ -15,30 +15,60 @@ export const LandingPage: React.FC = () => {
   const [feed, setFeed] = useState<FeedMatchesResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [waking, setWaking] = useState(false);
+  const retryTimer = useRef<number | undefined>(undefined);
+  const retryCount = useRef(0);
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   const [formatFilter, setFormatFilter] = useState<FormatFilter>('ALL');
   const [query, setQuery] = useState('');
 
   const loadData = useCallback((silent = false) => {
-    if (!silent) setLoading(true);
+    if (!silent) {
+      window.clearTimeout(retryTimer.current);
+      setLoading(true);
+    }
     setError(null);
     feedApi
       .matches()
-      .then(setFeed)
-      .catch(() => {
-        if (!silent) setError('Unable to reach the Krikbuzz backend. Check that Spring Boot is running.');
+      .then((data) => {
+        window.clearTimeout(retryTimer.current);
+        retryCount.current = 0;
+        setFeed(data);
+        setWaking(false);
+        setLoading(false);
       })
-      .finally(() => {
-        if (!silent) setLoading(false);
+      .catch(() => {
+        if (silent) return;
+        // A sleeping server can take a minute or more to start, so keep trying.
+        if (retryCount.current < 24) {
+          retryCount.current += 1;
+          setWaking(true);
+          retryTimer.current = window.setTimeout(() => loadData(false), 5000);
+          return;
+        }
+        retryCount.current = 0;
+        setWaking(false);
+        setLoading(false);
+        setError('The server is taking longer than usual to start. Please click Retry.');
       });
   }, []);
 
   useEffect(() => {
     loadData(false);
     const timer = window.setInterval(() => loadData(true), 45_000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      window.clearTimeout(retryTimer.current);
+    };
   }, [loadData]);
+
+  // Show the message if the first request is simply slow to answer.
+  useEffect(() => {
+    if (!loading) return;
+    const slow = window.setTimeout(() => setWaking(true), 4000);
+    return () => window.clearTimeout(slow);
+  }, [loading]);
 
   const allMatches = useMemo<FeedMatchDto[]>(() => {
     if (!feed) return [];
@@ -79,7 +109,20 @@ export const LandingPage: React.FC = () => {
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-7 sm:px-6 sm:py-9">
         <section aria-label="Featured live match">
           {loading ? (
-            <div className="panel-surface h-72 animate-pulse bg-soft/60" />
+            <div
+              className="panel-surface flex h-72 flex-col items-center justify-center gap-3 p-6 text-center"
+              role="status"
+            >
+              <RefreshCw className="h-8 w-8 animate-spin text-brand-600" />
+              {waking && (
+                <>
+                  <p className="text-sm font-bold text-ink">Waking up the server…</p>
+                  <p className="text-xs text-muted">
+                    The first load can take a minute or two. This page will update by itself.
+                  </p>
+                </>
+              )}
+            </div>
           ) : error && !feed ? (
             <div className="panel-surface flex flex-col items-center gap-3 p-10 text-center">
               <AlertCircle className="h-9 w-9 text-red-600" />
